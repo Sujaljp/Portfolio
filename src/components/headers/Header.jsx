@@ -1,67 +1,131 @@
-import { useState } from 'react'
-import './header.css'
+import { useEffect, useState } from 'react';
+import { navItems, profile } from '../../data/portfolioData';
+import './header.css';
+
+const getInitialTheme = () => {
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // ignore storage errors
+  }
+  return 'light';
+};
 
 const Header = () => {
+  const [toggleNav, setToggleNav] = useState(false);
+  const [activeNav, setActiveNav] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
+  const [theme, setTheme] = useState(getInitialTheme);
 
-    const [toggleNav, setToggleNav] = useState(false);
-    const [activeNav, setActiveNav] = useState("#home")
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY >= 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.id))
+      .filter(Boolean);
+    if (!sections.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible.length > 0) setActiveNav(visible[0].target.id);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavClick = (id) => {
+    setActiveNav(id);
+    setToggleNav(false);
+  };
 
   return (
-    <header className='header'>
-        <nav className="nav container">
-            <a href="index.html" className='nav__logo'>Sujal</a>
+    <header className={scrolled ? 'header scroll-header' : 'header'}>
+      <nav className="nav container" aria-label="Primary navigation">
+        <a
+          href="#home"
+          className="nav__logo"
+          onClick={() => handleNavClick('home')}
+        >
+          {profile.shortName}
+        </a>
 
-            <div className={toggleNav? "nav__menu show-menu":"nav__menu"}>
-                <ul className="nav__list grid">
-                    <li className="nav_item">
-                        <a href="#home" onClick={()=> setActiveNav("#home")} className={activeNav==="#home"?"nav__link active_link":"nav__link "}>
-                            <i className="uil uil-estate nav__icon">
-                            </i>
-                                Home
-                        </a>
-                    </li>
-                    <li className="nav_item">
-                        <a href="#about" onClick={()=> setActiveNav("#about")} className={activeNav==="#about"?"nav__link active_link":"nav__link "}>
-                            <i className="uil uil-user nav__icon">
-                            </i>
-                                About
-                        </a>
-                    </li>
-                    <li className="nav_item">
-                        <a href="#skills" onClick={()=> setActiveNav("#skills")} className={activeNav==="#skills"?"nav__link active_link":"nav__link "}>
-                            <i className="uil uil-file-alt nav__icon">
-                            </i>
-                                Skills
-                        </a>
-                    </li>
-                    <li className="nav_item">
-                        <a href="#services" onClick={()=> setActiveNav("#services")} className={activeNav==="#services"?"nav__link active_link":"nav__link "}>
-                            <i className="uil uil-briefcase-alt nav__icon"></i>
-                            Services
-                        </a>
-                    </li>
-                    <li className="nav_item">
-                        <a href="#portfolio" onClick={()=> setActiveNav("#portfolio")} className={activeNav==="#portfolio"?"nav__link active_link":"nav__link "}>
-                            <i className="uil uil-scenery nav__icon"></i>
-                            Portfolio
-                        </a>
-                    </li>
-                    <li className="nav_item">
-                        <a href="#contact" onClick={()=> setActiveNav("#contact")} className={activeNav==="#contact"?"nav__link active_link":"nav__link "}>
-                            <i className="uil uil-message nav__icon"></i>
-                            Contact
-                        </a>
-                    </li>
-                </ul>
-                <i className="uil uil-times nav__close" onClick={()=>{setToggleNav(!toggleNav)}}></i>
-            </div>
-            <div className="nav__toggle" onClick={()=>{setToggleNav(!toggleNav)}}>
-                <i className="uil uil-apps"></i>
+        <div className={toggleNav ? 'nav__menu show-menu' : 'nav__menu'}>
+          <ul className="nav__list">
+            {navItems.map((item) => (
+              <li className="nav__item" key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  onClick={() => handleNavClick(item.id)}
+                  className={
+                    activeNav === item.id ? 'nav__link active_link' : 'nav__link'
+                  }
+                >
+                  <i className={`${item.icon} nav__icon`} aria-hidden="true"></i>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="nav__close"
+            onClick={() => setToggleNav(false)}
+            aria-label="Close navigation menu"
+          >
+            <i className="uil uil-times" aria-hidden="true"></i>
+          </button>
+        </div>
 
-            </div>
-        </nav>
+        <div className="nav__actions">
+          <button
+            type="button"
+            className="nav__theme-btn"
+            onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
+            aria-label={
+              theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
+            }
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            <i
+              className={theme === 'dark' ? 'uil uil-sun' : 'uil uil-moon'}
+              aria-hidden="true"
+            ></i>
+          </button>
+
+          <button
+            type="button"
+            className="nav__toggle"
+            onClick={() => setToggleNav((prev) => !prev)}
+            aria-label="Open navigation menu"
+            aria-expanded={toggleNav}
+          >
+            <i className="uil uil-apps" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

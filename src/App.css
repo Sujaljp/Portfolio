@@ -3,10 +3,15 @@
 
 /*=============== VARIABLES CSS ===============*/
 :root {
+  color-scheme: light;
   --header-height: 3rem;
 
-  /*========== Colors ==========*/
-  /*Color mode HSL(hue, saturation, lightness)*/
+  /*========== Scrollbar (Light) ==========*/
+  --scrollbar-track: hsl(0, 0%, 94%);
+  --scrollbar-thumb: hsl(0, 0%, 72%);
+  --scrollbar-thumb-hover: orangered;
+
+  /*========== Colors (Original Monochrome HSL Theme) ==========*/
   --hue: 0;
   --sat: 0%;
   --title-color: hsl(var(--hue), var(--sat), 20%);
@@ -14,6 +19,29 @@
   --text-color: hsl(var(--hue), var(--sat), 46%);
   --body-color: hsl(var(--hue), var(--sat), 98%);
   --container-color: #fff;
+  --surface-subtle: hsl(var(--hue), var(--sat), 96%);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-color-strong: rgba(0, 0, 0, 0.22);
+  --hover-accent: orangered;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.08), 0 18px 36px rgba(0, 0, 0, 0.06);
+  --shadow-header: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+  /* Case Study Badges (restrained, monochrome-friendly) */
+  --badge-problem-bg: #f9f2f2;
+  --badge-problem-text: #8b3a3a;
+  --badge-problem-border: #e6d0d0;
+  --badge-arch-bg: #f2f4f7;
+  --badge-arch-text: #344054;
+  --badge-arch-border: #d4dae3;
+  --badge-impact-bg: #f1f7f3;
+  --badge-impact-text: #276342;
+  --badge-impact-border: #c9dfd1;
+  --badge-prop-bg: hsl(var(--hue), var(--sat), 94%);
+  --badge-prop-text: hsl(var(--hue), var(--sat), 30%);
+  --badge-prop-border: rgba(0, 0, 0, 0.12);
 
   /*========== Font and typography ==========*/
   --body-font: "Poppins", sans-serif;
@@ -26,7 +54,7 @@
   --normal-font-size: 1rem;
   --small-font-size: 0.875rem;
   --smaller-font-size: 0.813rem;
-  --tiny-font-size: 0.625rem;
+  --tiny-font-size: 0.688rem;
 
   /*========== Font weight ==========*/
   --font-normal: 400;
@@ -34,7 +62,6 @@
   --font-semi-bold: 600;
 
   /*========== Margenes Bottom ==========*/
-  /*.5rem = 8px | 1rem = 16px ...*/
   --mb-0-25: 0.25rem;
   --mb-0-5: 0.5rem;
   --mb-0-75: 0.75rem;
@@ -50,13 +77,47 @@
   --z-modal: 1000;
 }
 
+/*========== Dark Theme (Preserves Monochrome Identity) ==========*/
+[data-theme="dark"] {
+  color-scheme: dark;
+  --scrollbar-track: hsl(0, 0%, 9%);
+  --scrollbar-thumb: hsl(0, 0%, 32%);
+  --scrollbar-thumb-hover: #ff6230;
+  --title-color: hsl(var(--hue), var(--sat), 92%);
+  --title-color-dark: hsl(var(--hue), var(--sat), 100%);
+  --text-color: hsl(var(--hue), var(--sat), 68%);
+  --body-color: hsl(var(--hue), var(--sat), 7%);
+  --container-color: hsl(var(--hue), var(--sat), 11%);
+  --surface-subtle: hsl(var(--hue), var(--sat), 14%);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-color-strong: rgba(255, 255, 255, 0.26);
+  --hover-accent: #ff6230;
+  --shadow-soft: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 10px 26px rgba(0, 0, 0, 0.52), 0 20px 44px rgba(0, 0, 0, 0.42);
+  --shadow-header: 0 2px 12px rgba(0, 0, 0, 0.55);
+
+  --badge-problem-bg: rgba(185, 86, 86, 0.16);
+  --badge-problem-text: #ebb0b0;
+  --badge-problem-border: rgba(235, 176, 176, 0.28);
+  --badge-arch-bg: rgba(148, 163, 184, 0.14);
+  --badge-arch-text: #d0d7e2;
+  --badge-arch-border: rgba(208, 215, 226, 0.26);
+  --badge-impact-bg: rgba(63, 148, 100, 0.16);
+  --badge-impact-text: #9fd8b7;
+  --badge-impact-border: rgba(159, 216, 183, 0.28);
+  --badge-prop-bg: rgba(255, 255, 255, 0.08);
+  --badge-prop-text: hsl(var(--hue), var(--sat), 82%);
+  --badge-prop-border: rgba(255, 255, 255, 0.16);
+}
+
 /* Responsive typography */
 @media screen and (max-width: 992px) {
   :root {
     --big-font-size: 2.75rem;
-    --h1-font-size: 1.5rem;
+    --h1-font-size: 1.75rem;
     --h2-font-size: 1.25rem;
-    --h3-font-size: 1rem;
+    --h3-font-size: 1.063rem;
     --normal-font-size: 0.938rem;
     --small-font-size: 0.813rem;
     --smaller-font-size: 0.75rem;
@@ -72,6 +133,30 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* Custom Scrollbar (WebKit / Chromium) */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--scrollbar-track);
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
 }
 
 body,
@@ -85,6 +170,8 @@ textarea {
 body {
   background-color: var(--body-color);
   color: var(--text-color);
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1,
@@ -100,12 +187,22 @@ ul {
 
 a {
   text-decoration: none;
+  color: inherit;
 }
 
 button {
   cursor: pointer;
   border: none;
   outline: none;
+  background: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--title-color);
+  outline-offset: 2px;
 }
 
 img {
@@ -115,7 +212,7 @@ img {
 
 /*=============== REUSABLE CSS CLASSES ===============*/
 .section {
-  padding: 6rem 0 2rem;
+  padding: 5.5rem 0 2rem;
 }
 
 .section__title {
@@ -126,7 +223,8 @@ img {
 .section__subtitle {
   display: block;
   font-size: var(--small-font-size);
-  margin-bottom: 4rem;
+  color: var(--text-color);
+  margin-bottom: 3.5rem;
 }
 
 .section__title,
@@ -148,20 +246,51 @@ img {
 
 /*=============== BUTTONS ===============*/
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: var(--title-color);
   color: var(--container-color);
-  padding: 1.25rem 2rem;
+  padding: 1rem 1.75rem;
   border-radius: 1rem;
   font-weight: var(--font-medium);
+  font-size: var(--small-font-size);
+  border: 1px solid var(--title-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out),
+    background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .button:hover {
-  background-color: var(--title-color-dark);
+  background-color: var(--hover-accent);
+  border-color: var(--hover-accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 69, 0, 0.25);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button--ghost {
+  background-color: var(--container-color);
+  color: var(--title-color);
+  border: 1px solid var(--border-color-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.button--ghost:hover {
+  background-color: var(--container-color);
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .button__icon {
   margin-left: var(--mb-0-5);
+  font-size: 1.15rem;
 }
 
 .button--flex {
@@ -170,7 +299,6 @@ img {
 }
 
 /*=============== BREAKPOINTS ===============*/
-/* For large devices */
 @media screen and (max-width: 992px) {
   .container {
     margin-left: var(--mb-1-5);
@@ -178,34 +306,24 @@ img {
   }
 
   .button {
-    padding: 1rem 1.75rem;
-  }
-
-  .button__icon {
-    width: 22px;
-    height: 22px;
+    padding: 0.9rem 1.5rem;
   }
 }
 
-/* For medium devices */
 @media screen and (max-width: 768px) {
   body {
     margin: 0 0 var(--header-height) 0;
   }
 
   .section {
-    padding: 2rem 0 4rem;
+    padding: 2.5rem 0 3.5rem;
   }
 
   .section__subtitle {
-    margin-bottom: var(--mb-3);
+    margin-bottom: var(--mb-2-5);
   }
 }
 
-@media screen and (max-width: 576px) {
-}
-
-/* For small devices */
 @media screen and (max-width: 350px) {
   :root {
     --big-font-size: 2.25rem;

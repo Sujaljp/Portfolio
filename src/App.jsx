@@ -1,36 +1,32 @@
-import {  } from 'react'
-import './App.css'
-import Header from './components/headers/Header'
-import Home from './components/home/Home'
-import About from './components/about/About'
-import Skills from './components/skills/Skills'
-import Services from './components/services/Services'
-import Qualification from './components/qualification/Qualification'
-import Testimonials from './components/testimonials/Testimonials'
-import Contact from './components/contact/Contact'
-import Footer from './components/footer/Footer'
-import ScrollUp from './components/scrollup/ScrollUp'
-import Work from './components/work/Work'
+import './App.css';
+import Header from './components/headers/Header';
+import Home from './components/home/Home';
+import Skills from './components/skills/Skills';
+import Experience from './components/experience/Experience';
+import CaseStudies from './components/caseStudies/CaseStudies';
+import Work from './components/work/Work';
+import Qualification from './components/qualification/Qualification';
+import Contact from './components/contact/Contact';
+import Footer from './components/footer/Footer';
+import ScrollUp from './components/scrollup/ScrollUp';
 
 function App() {
-
   return (
     <>
-      <Header/>
+      <Header />
       <main className="main">
-        <Home/>
-        <About/>
-        <Skills/>
-        <Services/>
-        <Qualification/>
-        <Work/>
-        {/* <Testimonials/> */}
-        <Contact/>
+        <Home />
+        <Skills />
+        <Experience />
+        <Qualification />
+        <Work />
+        <CaseStudies />
+        <Contact />
       </main>
-      <Footer/>
-      <ScrollUp/>
+      <Footer />
+      <ScrollUp />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

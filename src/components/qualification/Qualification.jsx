@@ -1,145 +1,65 @@
-import { useState } from 'react'
-import './qualification.css'
-
+import { education } from '../../data/portfolioData';
+import './qualification.css';
 
 const Qualification = () => {
-
-    const [toggleQ, setToggleQ ] = useState(1);
-
-    const toggleTab = (index) =>{
-        setToggleQ(index)
-    }
   return (
-    <section id='qualification' className="qualification section">
-        <h2 className="section__title">Qualification</h2>
-        <span className="section__subtitle">My personal Journey</span>
-        
-        <div className="qualification__container container">
-            <div className="qualification__tabs">
-                <div className={toggleQ===1? "qualification__button qualification__active  button--flex":"qualification__button button--flex"}
-                onClick={()=>toggleTab(1)}>
-                    <i className="uil uil-graduation-cap qualification__icon"></i>{" "}Education
-                </div>
+    <section id="education" className="qualification section">
+      <h2 className="section__title">Education</h2>
+      <span className="section__subtitle">Academic background</span>
 
-                {/* <div className={toggleQ===2? "qualification__button qualification__active  button--flex":"qualification__button button--flex"}
-                onClick={()=>toggleTab(2)}>
-                    <i className="uil uil-briefcase-alt qualification__icon"></i>{" "}Experience
-                </div> */}
+      <div className="qualification__container container">
+        {education.map((edu) => (
+          <div className="qualification__item" key={edu.id}>
+            <div className="qualification__marker" aria-hidden="true">
+              <span className="qualification__rounder"></span>
+              <span className="qualification__line"></span>
             </div>
 
-            <div className="qualification__sections">
-                <div className={toggleQ===1?"qualification__content qualification__content-active":"qualification__content"}>
-                    <div className="qualification__data">
-                        <div className="">
-                            <h3 className="qualification__title">Computer Engineering</h3>
-                            <span className="qualification__subtitle">Mumbai University</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2020-Present
-                            </div>
-                        </div>
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                    </div>
-                    <div className="qualification__data">
-                        <div className=""></div>
+            <article className="qualification__card">
+              {edu.image && (
+                <div className="qualification__img-wrap">
+                  <img
+                    src={edu.image}
+                    alt={edu.imageAlt || edu.institution}
+                    className="qualification__img"
+                  />
+                </div>
+              )}
 
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                        <div className="">
-                            <h3 className="qualification__title">Frontend Development (React)   </h3>
-                            <span className="qualification__subtitle">Scrimba</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2022
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div className="qualification__data">
-                        <div className="">
-                            <h3 className="qualification__title">Web Development</h3>
-                            <span className="qualification__subtitle">Mumbai University</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2020-Present
-                            </div>
-                        </div>
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                    </div>
-                    <div className="qualification__data">
-                        <div className=""></div>
-
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                        <div className="">
-                            <h3 className="qualification__title">UX expert</h3>
-                            <span className="qualification__subtitle">Mumbai University</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2020-2024
-                            </div>
-                        </div>
-                        
-                    </div>
+              <div className="qualification__content-wrap">
+                <div className="qualification__header">
+                  <div>
+                    <h3 className="qualification__title">
+                      <i
+                        className="uil uil-graduation-cap qualification__icon"
+                        aria-hidden="true"
+                      ></i>
+                      {edu.degree}
+                    </h3>
+                    <span className="qualification__subtitle">{edu.institution}</span>
+                  </div>
+                  <div className="qualification__meta">
+                    <span className="qualification__calendar">
+                      <i className="uil uil-calendar-alt" aria-hidden="true"></i>
+                      Graduated: {edu.period}
+                    </span>
+                    <span className="qualification__cgpa">CGPA: {edu.cgpa}</span>
+                  </div>
                 </div>
 
-                <div className={toggleQ===2?"qualification__content qualification__content-active":"qualification__content"}>
-                    <div className="qualification__data">
-                        <div className="">
-                            <h3 className="qualification__title">Product Design</h3>
-                            <span className="qualification__subtitle">Amazon</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2020-Present
-                            </div>
-                        </div>
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                    </div>
-                    <div className="qualification__data">
-                        <div className=""></div>
-
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                        <div className="">
-                            <h3 className="qualification__title">UX Designer</h3>
-                            <span className="qualification__subtitle">Microsoft</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2020-Present
-                            </div>
-                        </div>
-                        
-                    </div>
-                    <div className="qualification__data">
-                        <div className="">
-                            <h3 className="qualification__title">Web Designer</h3>
-                            <span className="qualification__subtitle">Figma</span>
-                            <div className="qualification__calender">
-                                <i className="uil uil-calender-alt"></i> 2020-Present
-                            </div>
-                        </div>
-                        <div className="">
-                            <span className="qualification__rounder"></span>
-                            <span className="qualification__line"></span>
-                        </div>
-                    </div>
-                    
+                <div className="qualification__courses">
+                  <span className="qualification__courses-label">Relevant Coursework:</span>
+                  <p className="qualification__courses-text">
+                    {edu.coursework.join(' · ')}
+                  </p>
                 </div>
-            </div>
-        </div>
-
-
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
     </section>
-  )
-}
+  );
+};
 
-export default Qualification
+export default Qualification;
