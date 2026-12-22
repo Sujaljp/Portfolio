@@ -1,0 +1,65 @@
+# Sujal Patil — Software Engineer (Full-Stack)
+
+> Portfolio of Sujal Patil, a Full-Stack Software Engineer based in Mumbai, India with 2+ years of experience building scalable, configuration-driven web applications using React.js, TypeScript, Node.js, and PostgreSQL.
+
+- Website: https://sujaljp.github.io/Portfolio/
+- Resume (PDF): https://sujaljp.github.io/Portfolio/resume.pdf
+- Email: sujalcode@gmail.com
+- LinkedIn: https://www.linkedin.com/in/sujaljp/
+- GitHub: https://github.com/Sujaljp
+- X (Twitter): https://x.com/sujaljp
+
+## Technical Skills
+
+- **Languages:** TypeScript, JavaScript (ES6+), Java, C++, SQL
+- **Frontend:** React.js, Redux, Context API, Tailwind CSS, HTML5, CSS3
+- **Backend & Databases:** Node.js, Express.js, PostgreSQL, RESTful APIs, DBMS
+- **Tools & Fundamentals:** Git, Postman, Linux, Data Structures & Algorithms, System Design (LLD, HLD)
+
+## Professional Experience
+
+### Dark Horse Digital — Software Engineer
+*Mumbai, India | June 2024 – Present*
+
+- Migrated a legacy Claims Processing Platform to a modern React.js, TypeScript, and Node.js architecture, reducing processing latency by approximately 40% and improving daily operational efficiency.
+- Collaborated directly with product stakeholders to onboard a major enterprise client (Pramerica Life), developing a modular React.js frontend and PostgreSQL database-driven backend to integrate a multi-variant insurance product on strict deadlines.
+- Designed a configuration-driven architecture utilizing PostgreSQL master databases for business conditions, decreasing time-to-market for new feature rollouts by 3 weeks without requiring core code refactoring.
+
+## Education
+
+### Bachelor of Engineering in Computer Engineering
+*Vivekanand Education Society's Institute of Technology (VESIT), Mumbai, India | Graduated: May 2024 | CGPA: 8.59*
+
+- Relevant Coursework: Data Structures & Algorithms, Database Management Systems, Operating Systems, Object-Oriented Programming, Software Engineering.
+
+## Projects & Hackathons
+
+### Smart India Hackathon 2023 — National Winner (1st in India)
+*Dec 2023 | Ministry of Jal Shakti*
+
+- Built a lightweight, accessible Progressive Web App (PWA) to crowdsource water-related issues across India.
+- Owned frontend architecture, user authentication, and blockchain-based monetary transactions with wallet abstraction; presented the technical architecture directly to government ministry officials.
+
+### Chainify
+*React.js, Express.js, Hyperledger Fabric | GitHub: https://github.com/Sujaljp/Land-registry-using-Hyperledger-Fabric-*
+
+- Collaborated in a 4-person team to build a tamper-resistant, enterprise-grade land registration system on Hyperledger Fabric, replacing error-prone paper-based workflows.
+
+### Bankwiz
+*Persistent Semicolon 2023 | React.js, Yahoo Finance API | GitHub: https://github.com/Sujaljp/bankwiz*
+
+- Developed corporate banking frontend integrations featuring real-time market data widgets for the Persistent Semicolon 2023 hackathon.
+
+## Engineering Case Studies (Proprietary Enterprise Architecture)
+
+### 1. Dynamic 150+ Field Form Engine
+- **Tech Stack:** React.js, TypeScript, Redux / Context API, Node.js, Express.js
+- **Problem:** Enterprise insurance issuance required 150+ interdependent fields spread across 10 nested tabs, where changes in one tab dynamically altered validations and requirements across others.
+- **Architecture:** Built a state-managed dynamic form engine with real-time tab-wise validation and cross-field dependency tracking. Consolidated form submission into a single optimized API payload alongside Life Asia enterprise API synchronization and Base64 DMS document viewing.
+- **Impact:** 80% reduction in server API calls; ~40% reduction in overall platform processing latency.
+
+### 2. Configuration-Driven Hierarchical Rule Engine
+- **Tech Stack:** Node.js, Express.js, PostgreSQL, React.js
+- **Problem:** Rigid multi-band approval workflows slowed down procurement and claims verification, and every business rule adjustment required core code changes and redeployments.
+- **Architecture:** Engineered a database-driven rule engine backed by PostgreSQL master tables that dynamically evaluates organizational hierarchies and automatically skips redundant approval bands.
+- **Impact:** Up to 50% faster verification and approval workflows; 3 weeks faster time-to-market for new feature rollouts.
