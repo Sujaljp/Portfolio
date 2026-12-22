@@ -1,4 +1,5 @@
 import profilePhoto from '../assets/profile-photo.jpg';
+import aboutMumbaiNight from '../assets/about-mumbai-night.jpg';
 import persistentPhoto from '../assets/persistent-semicolon.jpg';
 import sihWinnerPhoto from '../assets/sih-2023-winner.jpg';
 import chainifyPreview from '../assets/chainify-preview.jpg';
@@ -41,6 +42,30 @@ export const profile = {
       customSvg: true,
     },
   ],
+};
+
+export const about = {
+  image: aboutMumbaiNight,
+  imageAlt: 'Sujal Patil by the Mumbai seafront at night',
+  stats: [
+    {
+      icon: 'bx bx-briefcase-alt',
+      title: 'Experience',
+      subtitle: '2+ Years',
+    },
+    {
+      icon: 'bx bx-trophy',
+      title: 'SIH 2023',
+      subtitle: 'National Winner',
+    },
+    {
+      icon: 'bx bx-award',
+      title: 'B.E. Comp Engg',
+      subtitle: 'VESIT · 8.59 CGPA',
+    },
+  ],
+  description:
+    'Full-Stack Software Engineer at Dark Horse Digital based in Mumbai. I build scalable, configuration-driven web applications with React.js, TypeScript, Node.js, and PostgreSQL — from migrating legacy enterprise platforms to shipping dynamic form and rule engines.',
 };
 
 export const skillGroups = [
@@ -189,6 +214,7 @@ export const education = [
 
 export const navItems = [
   { id: 'home', label: 'Home', icon: 'uil uil-estate' },
+  { id: 'about', label: 'About', icon: 'uil uil-user' },
   { id: 'skills', label: 'Skills', icon: 'uil uil-file-alt' },
   { id: 'experience', label: 'Experience', icon: 'uil uil-briefcase-alt' },
   { id: 'education', label: 'Education', icon: 'uil uil-graduation-cap' },
