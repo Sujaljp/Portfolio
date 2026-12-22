@@ -4,8 +4,14 @@
   top: 0;
   left: 0;
   z-index: var(--z-fixed);
-  background-color: var(--body-color);
+  background-color: rgba(247, 247, 247, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .header {
+  background-color: rgba(10, 10, 10, 0.72);
 }
 
 .scroll-header {

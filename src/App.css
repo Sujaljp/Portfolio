@@ -86,8 +86,8 @@
   --title-color: hsl(var(--hue), var(--sat), 92%);
   --title-color-dark: hsl(var(--hue), var(--sat), 100%);
   --text-color: hsl(var(--hue), var(--sat), 68%);
-  --body-color: hsl(var(--hue), var(--sat), 7%);
-  --container-color: hsl(var(--hue), var(--sat), 11%);
+  --body-color: hsl(var(--hue), var(--sat), 4%);
+  --container-color: hsl(var(--hue), var(--sat), 10%);
   --surface-subtle: hsl(var(--hue), var(--sat), 14%);
   --border-color: rgba(255, 255, 255, 0.1);
   --border-color-strong: rgba(255, 255, 255, 0.26);
@@ -172,6 +172,12 @@ body {
   color: var(--text-color);
   overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.main,
+.footer {
+  position: relative;
+  z-index: 1;
 }
 
 h1,

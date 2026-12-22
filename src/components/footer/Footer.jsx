@@ -1,6 +1,5 @@
 import { navItems, profile } from '../../data/portfolioData';
 import XIcon from '../common/XIcon';
-import footerSpaceBg from '../../assets/footer-space-bg.jpg';
 import './footer.css';
 
 const Footer = () => {
@@ -8,14 +7,6 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      <img
-        src={footerSpaceBg}
-        alt=""
-        aria-hidden="true"
-        className="footer__bg"
-      />
-      <div className="footer__overlay" aria-hidden="true"></div>
-
       <div className="footer__container container">
         <h2 className="footer__title">{profile.shortName}</h2>
 
