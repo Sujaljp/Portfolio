@@ -14,34 +14,34 @@
   /*========== Colors (Original Monochrome HSL Theme) ==========*/
   --hue: 0;
   --sat: 0%;
-  --title-color: hsl(var(--hue), var(--sat), 20%);
+  --title-color: hsl(var(--hue), var(--sat), 10%);
   --title-color-dark: hsl(var(--hue), var(--sat), 0%);
-  --text-color: hsl(var(--hue), var(--sat), 46%);
-  --body-color: hsl(var(--hue), var(--sat), 98%);
+  --text-color: hsl(var(--hue), var(--sat), 26%);
+  --body-color: hsl(var(--hue), var(--sat), 97%);
   --container-color: #fff;
-  --surface-subtle: hsl(var(--hue), var(--sat), 96%);
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-color-strong: rgba(0, 0, 0, 0.22);
+  --surface-subtle: hsl(var(--hue), var(--sat), 94%);
+  --border-color: rgba(0, 0, 0, 0.12);
+  --border-color-strong: rgba(0, 0, 0, 0.26);
   --hover-accent: orangered;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.04);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(0, 0, 0, 0.05);
-  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.08), 0 18px 36px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.05), 0 8px 20px rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.09), 0 18px 36px rgba(0, 0, 0, 0.07);
   --shadow-header: 0 2px 10px rgba(0, 0, 0, 0.08);
 
-  /* Case Study Badges (restrained, monochrome-friendly) */
-  --badge-problem-bg: #f9f2f2;
-  --badge-problem-text: #8b3a3a;
-  --badge-problem-border: #e6d0d0;
-  --badge-arch-bg: #f2f4f7;
-  --badge-arch-text: #344054;
-  --badge-arch-border: #d4dae3;
-  --badge-impact-bg: #f1f7f3;
-  --badge-impact-text: #276342;
-  --badge-impact-border: #c9dfd1;
-  --badge-prop-bg: hsl(var(--hue), var(--sat), 94%);
-  --badge-prop-text: hsl(var(--hue), var(--sat), 30%);
-  --badge-prop-border: rgba(0, 0, 0, 0.12);
+  /* Case Study Badges (restrained, high-contrast in light mode) */
+  --badge-problem-bg: #f9efef;
+  --badge-problem-text: #7a2626;
+  --badge-problem-border: #e3c2c2;
+  --badge-arch-bg: #eef1f5;
+  --badge-arch-text: #1f2937;
+  --badge-arch-border: #c5cedb;
+  --badge-impact-bg: #edf5ef;
+  --badge-impact-text: #1b5234;
+  --badge-impact-border: #bdd6c6;
+  --badge-prop-bg: hsl(var(--hue), var(--sat), 92%);
+  --badge-prop-text: hsl(var(--hue), var(--sat), 18%);
+  --badge-prop-border: rgba(0, 0, 0, 0.16);
 
   /*========== Font and typography ==========*/
   --body-font: "Poppins", sans-serif;

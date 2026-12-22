@@ -9,7 +9,7 @@ const getInitialTheme = () => {
   } catch {
     // ignore storage errors
   }
-  return 'light';
+  return 'dark';
 };
 
 const Header = () => {
@@ -66,13 +66,17 @@ const Header = () => {
           href="#home"
           className="nav__logo"
           onClick={() => handleNavClick('home')}
+          aria-label={`${profile.name} home`}
         >
-          {profile.shortName}
+          <span>{profile.shortName}</span>
+          <span className="nav__logo-dot" aria-hidden="true">.</span>
         </a>
 
         <div className={toggleNav ? 'nav__menu show-menu' : 'nav__menu'}>
           <ul className="nav__list">
-            {navItems.map((item) => (
+            {navItems
+              .filter((item) => item.id !== 'case-studies')
+              .map((item) => (
               <li className="nav__item" key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -85,7 +89,7 @@ const Header = () => {
                   {item.label}
                 </a>
               </li>
-            ))}
+              ))}
           </ul>
           <button
             type="button"
