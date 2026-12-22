@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sujaljp.github.io/Portfolio/sitemap.xml
+
+# LLM-friendly summary
+# https://sujaljp.github.io/Portfolio/llms.txt
